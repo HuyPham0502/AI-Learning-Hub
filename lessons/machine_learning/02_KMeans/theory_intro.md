@@ -1,0 +1,3 @@
+# Giới thiệu KMeans (Segmentation & Clustering)
+
+KMeans là một thuật toán thuộc phương pháp Unsupervised Learning (học không giám sát), trong đó KMeans sẽ gắn nhãn dữ liệu tự động bằng cách dựa vào số trung tâm khởi tạo ban đầu, lặp qua nhiều lần tính khoảng cách giữa các điểm dữ liệu đến tâm và gắn nhãn, sau đó tái tạo lại tâm theo trung bình cộng giá trị các điểm trong nhóm dữ liệu đến khi không còn hội tụ hoặc hết vòng lặp. 

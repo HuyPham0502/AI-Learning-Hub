@@ -1,0 +1,20 @@
+[
+  {
+    "question": "Trong hồi quy tuyến tính, giả định quan trọng nhất về mối quan hệ giữa biến độc lập và biến phụ thuộc là gì?",
+    "options": ["Quan hệ phi tuyến tính", "Quan hệ tuyến tính", "Quan hệ độc lập hoàn toàn", "Không có giả định nào"],
+    "answer": 1,
+    "explanation": "Hồi quy tuyến tính giả định rằng tồn tại một mối quan hệ tuyến tính (đường thẳng) giữa biến đầu vào (X) và biến mục tiêu (y)."
+  },
+  {
+    "question": "Hàm mất mát (Loss Function) phổ biến nhất được sử dụng để tối ưu hóa trong hồi quy tuyến tính là:",
+    "options": ["Cross-Entropy Loss", "Hinge Loss", "Mean Squared Error (MSE)", "Huber Loss"],
+    "answer": 2,
+    "explanation": "MSE (Trung bình bình phương sai số) là hàm mất mát cơ bản nhất và cực kỳ phổ biến đối với các bài toán hồi quy."
+  },
+  {
+    "question": "Khi tính đạo hàm của hàm mất mát MSE theo trọng số (w), hệ số 1/2 thường được thêm vào công thức MSE (1/2m * sum(...)) để làm gì?",
+    "options": ["Làm giảm giá trị mất mát", "Làm cho đạo hàm toán học đẹp hơn, triệt tiêu số 2", "Ngăn chặn Overfitting", "Không có ý nghĩa gì"],
+    "answer": 1,
+    "explanation": "Khi đạo hàm MSE, số mũ 2 hạ xuống. Việc nhân thêm 1/2 ở trước sẽ giúp triệt tiêu số 2, giúp biểu thức Gradient Descent gọn gàng hơn mà không ảnh hưởng đến vị trí điểm tối ưu."
+  }
+]

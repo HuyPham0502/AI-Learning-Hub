@@ -1,0 +1,26 @@
+[
+  {
+    "question": "Trong cấu trúc của mạng nơ-ron đa tầng (MLP), lớp nào nằm giữa lớp đầu vào và lớp đầu ra?",
+    "options": ["Lớp ẩn (Hidden Layer)", "Lớp tương tác (Interaction Layer)", "Lớp Convolution (Conv Layer)", "Lớp Pooling"],
+    "answer": 0,
+    "explanation": "Lớp Ẩn (Hidden Layer) là thành phần cấu tạo nên chữ 'Multi-Layer', giúp mạng có khả năng biểu diễn các đặc trưng phi tuyến phức tạp."
+  },
+  {
+    "question": "MLP (Multi-Layer Perceptron) có thể giải quyết được bài toán cổng XOR không?",
+    "options": ["Không, vì XOR là bài toán tuyến tính", "Có, nếu sử dụng hàm kích hoạt tuyến tính", "Có, nhờ vào khả năng giải quyết các bài toán phân tách phi tuyến tính khi có lớp ẩn", "Không, chỉ có CNN mới giải được XOR"],
+    "answer": 2,
+    "explanation": "Khác với Perceptron đơn lớp (chỉ phân tách được tuyến tính), MLP có các lớp ẩn kết hợp cùng hàm kích hoạt phi tuyến giúp nó phân tách hoàn hảo bài toán phi tuyến tính như XOR."
+  },
+  {
+    "question": "Thuật toán nào được sử dụng chủ yếu để cập nhật trọng số trong mạng nơ-ron MLP?",
+    "options": ["Thuật toán K-Means", "Lan truyền ngược (Backpropagation)", "Phân tích thành phần chính (PCA)", "Máy véctơ hỗ trợ (SVM)"],
+    "answer": 1,
+    "explanation": "Backpropagation (Lan truyền ngược) tính toán đạo hàm của hàm mất mát theo từng trọng số trong mạng thông qua quy tắc chuỗi (chain rule) để cập nhật chúng."
+  },
+  {
+    "question": "Nếu tất cả các hàm kích hoạt trong MLP đều là hàm tuyến tính (linear activation), mạng nơ-ron sâu sẽ tương đương với mô hình nào?",
+    "options": ["Cây quyết định (Decision Tree)", "Hồi quy Logistic (Logistic Regression)", "Một mô hình hồi quy tuyến tính đơn giản", "Mạng nơ-ron hồi quy (RNN)"],
+    "answer": 2,
+    "explanation": "Sự kết hợp tuyến tính của các hàm tuyến tính sẽ lại tạo ra một hàm tuyến tính. Không có phi tuyến tính, mạng dù sâu đến mấy cũng chỉ tương đương 1 phép nhân ma trận đơn giản (như Linear Regression)."
+  }
+]

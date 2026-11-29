@@ -1,0 +1,469 @@
+/* Nhập font Outfit hiện đại từ Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* Định nghĩa các biến màu sắc: Xanh dương - Trắng làm chủ đạo */
+:root {
+    --primary-blue: #2563eb;
+    --primary-gradient: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+    --bg-light: #ffffff;
+    --bg-secondary: #f8fafc;
+    --card-bg: #ffffff;
+    --border-color: #e2e8f0;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    /* Cập nhật màu sidebar đồng bộ với giao diện chính (Sáng, nhẹ) */
+    --sidebar-bg: #f8fafc;
+    --sidebar-text: #1e293b;
+    --sidebar-border: #e2e8f0;
+}
+
+/* Áp dụng font chữ và màu nền toàn cục */
+html, body, [class*="css"], .stApp {
+    font-family: 'Outfit', sans-serif !important;
+    background-color: var(--bg-light) !important;
+    color: var(--text-main) !important;
+}
+
+/* Tùy chỉnh thanh cuộn */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(37, 99, 235, 0.2);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(37, 99, 235, 0.5);
+}
+
+/* Thu nhỏ khoảng trống thừa trên cùng của layout Streamlit */
+[data-testid="stAppViewBlockContainer"], .block-container {
+    padding-top: 2rem !important;
+}
+
+/* ================= SIDEBAR STYLING ================= */
+/* Sidebar với phong cách hiện đại (Premium Light Theme) */
+[data-testid="stSidebar"] {
+    background-color: #ffffff !important;
+    border-right: 1px solid #f1f5f9 !important;
+}
+
+/* Định dạng chữ tinh tế */
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] summary,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    color: #475569 !important; /* Xám Slate thanh lịch */
+    font-size: 15px !important;
+}
+
+/* Tiêu đề chính sidebar */
+[data-testid="stSidebar"] h1, 
+[data-testid="stSidebar"] h2, 
+[data-testid="stSidebar"] h3 {
+    color: #0f172a !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.5px !important;
+}
+
+/* ================= SIDEBAR LOGO ================= */
+.sidebar-logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.logo-icon {
+    background: var(--primary-gradient) !important;
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 18px !important;
+    color: white !important;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3) !important;
+}
+
+.logo-text {
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    letter-spacing: -0.5px !important;
+}
+
+.sidebar-subtitle {
+    text-align: center !important;
+    color: #64748b !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    margin: 0 !important;
+    line-height: 1.4 !important;
+}
+
+/* Card Expander Chủ Đề (Phẳng, không viền, không bóng, khoảng cách hẹp) */
+[data-testid="stSidebar"] [data-testid="stExpander"],
+[data-testid="stSidebar"] details {
+    background-color: transparent !important; 
+    border: none !important;
+    border-radius: 0px !important;
+    margin-bottom: 2px !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
+    overflow: visible !important;
+}
+
+/* Khi hover vào khối chủ đề -> không dịch chuyển */
+[data-testid="stSidebar"] details:hover {
+    box-shadow: none !important;
+    border-color: transparent !important;
+    transform: none !important;
+}
+
+/* Background cho header của expander */
+[data-testid="stSidebar"] details summary {
+    background-color: transparent !important;
+    padding: 6px 10px !important;
+    border-radius: 8px !important;
+    transition: background-color 0.2s ease !important;
+}
+
+/* Khi mở expander -> giữ nguyên dạng phẳng */
+[data-testid="stSidebar"] details[open] summary {
+    border-radius: 8px !important;
+    border-bottom: none !important;
+    background-color: transparent !important;
+}
+
+/* Sửa lỗi hover làm hỏng outline Streamlit */
+[data-testid="stSidebar"] details summary:hover,
+[data-testid="stSidebar"] details summary:focus,
+[data-testid="stSidebar"] details summary:active {
+    outline: none !important;
+    background-color: #f1f5f9 !important;
+}
+
+/* Tiêu đề trong Expanders đậm hơn, kích thước hợp lý */
+[data-testid="stSidebar"] details summary span,
+[data-testid="stSidebar"] details summary p {
+    font-weight: 600 !important;
+    color: #1e293b !important;
+    font-size: 14.5px !important;
+}
+
+/* Nội dung bên trong expander (danh sách bài học) */
+[data-testid="stSidebar"] [data-testid="stExpanderDetails"],
+[data-testid="stSidebar"] details > div {
+    background-color: transparent !important;
+    padding: 2px 2px 2px 14px !important; /* Thụt lề nhẹ tạo phân cấp */
+    border-radius: 0px !important;
+}
+
+/* Các Nút bấm (Nút trang chủ, nút bài học) */
+[data-testid="stSidebar"] .stButton > button {
+    width: 100% !important;
+    background: transparent !important;
+    color: #475569 !important;
+    border: none !important; /* Xóa viền hoàn toàn cho hiện đại */
+    border-radius: 6px !important;
+    padding: 6px 12px !important;
+    text-align: left !important;
+    transition: all 0.2s ease !important;
+    font-weight: 500 !important;
+    margin-bottom: 2px !important;
+    font-size: 13.5px !important;
+}
+
+/* Hover vào nút thường */
+[data-testid="stSidebar"] .stButton > button:hover {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+[data-testid="stSidebar"] .stButton > button:hover p {
+    color: #0f172a !important;
+}
+
+/* NÚT ACTIVE (Bài học đang chọn) - Thanh lịch như Notion */
+[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] {
+    background: #eff6ff !important;
+    color: #1d4ed8 !important;
+    font-weight: 700 !important;
+    border-left: 4px solid #2563eb !important; /* Viền dọc nhỏ gọn bên trái báo hiệu active */
+    border-radius: 4px 8px 8px 4px !important;
+}
+
+[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] p {
+    color: #1d4ed8 !important;
+    font-weight: 700 !important;
+}
+
+/* ================= MAIN CONTENT STYLING ================= */
+/* Căn chỉnh header trong nội dung Markdown: nhỏ hơn Section Header */
+.stApp .stMarkdown h1 { font-size: 24px !important; margin-bottom: 12px !important; }
+.stApp .stMarkdown h2 { font-size: 20px !important; margin-bottom: 10px !important; }
+.stApp .stMarkdown h3 { font-size: 18px !important; margin-bottom: 8px !important; }
+
+/* Tiêu đề phần (Section Header): To, rõ ràng và phân cách để to hơn subheader */
+.section-header {
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: var(--primary-blue) !important;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 8px;
+    margin-top: 35px;
+    margin-bottom: 20px;
+}
+
+/* Thiết kế lại st.tabs: Đơn giản, phẳng, trong suốt, gạch chân xanh (Minimalist) */
+.stTabs [data-baseweb="tab-list"] {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: stretch !important;
+    gap: 8px !important;
+    background-color: transparent !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    border-bottom: 2px solid var(--border-color) !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+    flex-grow: 1 !important; 
+    text-align: center !important;
+    justify-content: center !important;
+    height: auto !important;
+    min-height: 48px !important; 
+    padding: 10px 40px !important; 
+    background-color: transparent !important;
+    color: var(--text-muted) !important;
+    border-radius: 0 !important;
+    border: none !important;
+    font-weight: 600 !important;
+    font-size: 16px !important;
+    transition: all 0.2s ease !important;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    color: var(--primary-blue) !important;
+    background-color: rgba(37, 99, 235, 0.05) !important;
+}
+
+/* Trạng thái tab đang chọn: Có gạch dưới màu xanh, không có nền nổi bật */
+.stTabs [aria-selected="true"] {
+    background: transparent !important;
+    color: var(--primary-blue) !important;
+    box-shadow: none !important;
+    border-bottom: 3px solid var(--primary-blue) !important;
+}
+
+/* ================= TIÊU ĐỀ & TRANG CHỦ ================= */
+.main-title {
+    color: var(--primary-blue) !important;
+    font-weight: 800 !important;
+    background: none !important;
+    -webkit-text-fill-color: initial !important;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: var(--bg-secondary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+    margin-bottom: 24px !important;
+}
+
+.home-card-header {
+    background: var(--primary-gradient) !important;
+    color: #ffffff !important;
+    padding: 14px 20px !important;
+    font-weight: 700 !important;
+    font-size: 24px !important;
+    margin: -20px -20px 15px -20px !important;
+    border-radius: 10px 10px 0 0 !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* Custom khối code block */
+pre {
+    background-color: #0f172a !important;
+    border: 1px solid #1e293b !important;
+    border-radius: 10px !important;
+    padding: 16px !important;
+    color: #f8fafc !important;
+}
+
+/* Thông báo Alert */
+.info-box {
+    padding: 16px;
+    border-left: 4px solid var(--primary-blue);
+    background: rgba(37, 99, 235, 0.05);
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    color: var(--text-main);
+}
+
+.warning-box {
+    padding: 16px;
+    border-left: 4px solid #eab308;
+    background: rgba(234, 179, 8, 0.05);
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    color: var(--text-main);
+}
+
+/* Căn giữa các công thức toán học LaTeX dạng block ($$ ... $$) */
+.katex-display, .katex-display > .katex {
+    text-align: center !important;
+    width: 100% !important;
+    display: block !important;
+    margin: 14px auto !important;
+}
+
+/* ================= PILL TABS (Multi-part Lessons) ================= */
+/* Container cho st.radio horizontal - dạng pill tabs */
+div[data-testid="stRadio"] > div[role="radiogroup"] {
+    display: flex !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+    padding: 4px !important;
+    background: var(--bg-secondary) !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+/* Mỗi pill option */
+div[data-testid="stRadio"] > div[role="radiogroup"] > label {
+    background: transparent !important;
+    border: 1.5px solid transparent !important;
+    border-radius: 10px !important;
+    padding: 8px 20px !important;
+    cursor: pointer !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    color: var(--text-muted) !important;
+    white-space: nowrap !important;
+}
+
+/* Hover effect cho pill */
+div[data-testid="stRadio"] > div[role="radiogroup"] > label:hover {
+    background: rgba(37, 99, 235, 0.06) !important;
+    color: var(--primary-blue) !important;
+    border-color: rgba(37, 99, 235, 0.15) !important;
+}
+
+/* Active pill - nền xanh gradient, chữ trắng */
+div[data-testid="stRadio"] > div[role="radiogroup"] > label[data-checked="true"],
+div[data-testid="stRadio"] > div[role="radiogroup"] > label:has(input:checked) {
+    background: var(--primary-gradient) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3) !important;
+    font-weight: 600 !important;
+}
+
+/* Chữ bên trong active pill */
+div[data-testid="stRadio"] > div[role="radiogroup"] > label[data-checked="true"] p,
+div[data-testid="stRadio"] > div[role="radiogroup"] > label[data-checked="true"] span,
+div[data-testid="stRadio"] > div[role="radiogroup"] > label:has(input:checked) p,
+div[data-testid="stRadio"] > div[role="radiogroup"] > label:has(input:checked) span {
+    color: #ffffff !important;
+}
+
+/* Ẩn vòng tròn radio mặc định */
+div[data-testid="stRadio"] > div[role="radiogroup"] > label > div:first-child {
+    display: none !important;
+}
+
+/* ================= TABLE OF CONTENTS ================= */
+.toc-container {
+    background: var(--bg-secondary) !important;
+    border-left: 3px solid var(--primary-blue) !important;
+    border-radius: 0 10px 10px 0 !important;
+    padding: 16px 14px !important;
+    position: sticky !important;
+    top: 80px !important;
+}
+
+.toc-title {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: var(--primary-blue) !important;
+    margin-bottom: 12px !important;
+    padding-bottom: 8px !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    letter-spacing: -0.3px !important;
+}
+
+/* Heading cấp 1 (H1) */
+.toc-h1 {
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    color: var(--text-main) !important;
+    padding: 5px 0 !important;
+    margin-top: 4px !important;
+}
+
+/* Heading cấp 2 (H2) */
+.toc-h2 {
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+    padding: 3px 0 3px 12px !important;
+    border-left: 2px solid #e2e8f0 !important;
+    margin-left: 4px !important;
+}
+
+/* Heading cấp 3 (H3) */
+.toc-h3 {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: var(--text-muted) !important;
+    padding: 2px 0 2px 24px !important;
+    position: relative !important;
+}
+
+.toc-h3::before {
+    content: "•" !important;
+    position: absolute !important;
+    left: 16px !important;
+    color: #cbd5e1 !important;
+    font-size: 10px !important;
+}
+
+/* Heading cấp 4 (H4) */
+.toc-h4 {
+    font-size: 11.5px !important;
+    font-weight: 400 !important;
+    color: #94a3b8 !important;
+    padding: 2px 0 2px 36px !important;
+    position: relative !important;
+}
+
+.toc-h4::before {
+    content: "◦" !important;
+    position: absolute !important;
+    left: 28px !important;
+    color: #cbd5e1 !important;
+    font-size: 9px !important;
+}
+

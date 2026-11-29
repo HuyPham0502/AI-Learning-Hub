@@ -1,0 +1,69 @@
+[
+    {
+        "question": "Trong KNN, tham số 'k' là đại lượng gì?",
+        "options": [
+            "Số lượng data point gần điểm đang xét nhất.",
+            "Số lượng phép tính toán",
+            "Số lượng data point trong dataset",
+            "Số features của một data point"
+        ],
+        "answer": 0,
+        "explanation": "Sau khi tính khoảng cách giữa điểm đang xét đến tất cả data point trong tập huấn luyện, thuật toán sẽ chọn ra k điểm có khoảng cách nhỏ nhất."
+    },
+    {
+        "question": "Tham số 'k' trong KNN với tham số 'k' trong KMeans khác nhau thế nào?",
+        "options": [
+            "Cả 2 đều là số lượng data point gần điểm đang xét nhất",
+            "Cả 2 đều là số lượng cụm",
+            "Trong KNN là số lượng data point gần điểm đang xét nhất, trong KMeans là số lượng cụm",
+            "Trong KNN là số lượng cụm, trong KMeans là số lượng data point gần điểm đang xét nhất"
+        ],
+        "answer": 2,
+        "explanation": "Trong KNN, tham số 'k' đại diện cho số lượng hàng xóm láng giềng được xem xét khi phân loại."
+    },
+    {
+        "question": "KNN là thuật toán thuộc phương pháp nào?",
+        "options": [
+            "Học có giám sát (Supervised Learning)",
+            "Học không giám sát (Unsupervised Learning)",
+            "Học bán giám sát (Semi-Supervised Learning)",
+            "Học tăng cường (Reinforcement Learning)"
+        ],
+        "answer": 0,
+        "explanation": "KNN là thuật toán học có giám sát vì nó sử dụng nhãn của dữ liệu đã biết để dự đoán nhãn của dữ liệu mới."
+    },
+    {
+        "question": "Chọn đáp án mô tả đúng quy trình triển khai thuật toán KNN.",
+        "options": [
+            "Bước 1: Tính khoảng cách giữa điểm cần dự đoán và tất cả các điểm dữ liệu trong tập huấn luyện\n         Bước 2: Sắp xếp các điểm theo khoảng cách tăng dần\n        Bước 3: Chọn k điểm có khoảng cách nhỏ nhất\n         Bước 4: Chọn nhãn đa số trong k điểm đó\n     Bước 5: Dự đoán nhãn của điểm cần dự đoán",
+            "Bước 1: Tính khoảng cách giữa điểm cần dự đoán và tất cả các điểm dữ liệu trong tập huấn luyện\n\n            Bước 2: Chọn k điểm có khoảng cách nhỏ nhất\n\n            Bước 3: Sắp xếp các điểm theo khoảng cách tăng dần\n\n            Bước 4: Chọn nhãn đa số trong k điểm đó\n\n            Bước 5: Dự đoán nhãn của điểm cần dự đoán",
+            "Bước 1: Chọn k điểm có khoảng cách nhỏ nhất\n\n            Bước 2: Tính khoảng cách giữa điểm cần dự đoán và tất cả các điểm dữ liệu trong tập huấn luyện\n\n            Bước 3: Sắp xếp các điểm theo khoảng cách tăng dần\n\n            Bước 4: Chọn nhãn đa số trong k điểm đó\n\n            Bước 5: Dự đoán nhãn của điểm cần dự đoán",
+            "Bước 1: Sắp xếp các điểm theo khoảng cách tăng dần\n\n            Bước 2: Tính khoảng cách giữa điểm cần dự đoán và tất cả các điểm dữ liệu trong tập huấn luyện\n\n            Bước 3: Chọn k điểm có khoảng cách nhỏ nhất\n\n            Bước 4: Chọn nhãn đa số trong k điểm đó\n\n            Bước 5: Dự đoán nhãn của điểm cần dự đoán",
+            "Bước 1: Tính khoảng cách giữa điểm cần dự đoán và tất cả các điểm dữ liệu trong tập huấn luyện\n\n            Bước 2: Sắp xếp các điểm theo khoảng cách tăng dần\n\n            Bước 3: Chọn k điểm có khoảng cách nhỏ nhất\n\n            Bước 4: Chọn nhãn đa số trong k điểm đó\n\n            Bước 5: Dự đoán nhãn của điểm cần dự đoán"
+        ],
+        "answer": 0,
+        "explanation": "Quy trình triển khai thuật toán KNN: Bước 1: Tính khoảng cách giữa điểm cần dự đoán và tất cả các điểm dữ liệu trong tập huấn luyện\n\n            Bước 2: Sắp xếp các điểm theo khoảng cách tăng dần\n\n            Bước 3: Chọn k điểm có khoảng cách nhỏ nhất\n\n            Bước 4: Chọn nhãn đa số trong k điểm đó\n\n            Bước 5: Dự đoán nhãn của điểm cần dự đoán"
+    },
+    {
+        "question": "Khoảng cách Euclid và khoảng cách Mahattan khác nhau thế nào?",
+        "options": [
+            "Euclid do người Mỹ phát minh, Mahattan do người Nhật phát minh",
+            "Euclid dùng cho không gian 2 chiều, Mahattan dùng cho không gian 3 chiều",
+            "Euclid tính đường chim bay, Mahattan tính quãng đường đi theo đường lưới",
+            "Không có sự khác nhau"
+        ],
+        "answer": 2,
+        "explanation": "Khoảng cách Euclid tính đường chim bay, Mahattan tính quãng đường đi theo đường lưới"
+    },
+    {
+        "question": "Cho tập dữ liệu X = {8, 4, 10, 9, 3.5} và nhãn Y = {1, 0, 1, 1, 0}. Giả sử có thêm một điểm dữ liệu là a = 6. Đặt k=3 thì nhãn của điểm a sẽ là gì?",
+        "options": [
+            "0",
+            "1",
+            "Không xác định được",
+            "Tùy thuộc vào khoảng cách Euclid hay Mahattan"
+        ],
+        "answer": 1,
+        "explanation": "Khoảng cách từ a = 6 đến X: {2, 2, 4, 3, 2.5}. Sắp xếp theo khoảng cách: 2, 2, 2.5, 3, 4. 3 điểm có khoảng cách nhỏ nhất là 2, 2, 2.5. Nhãn tương ứng là 1, 1, 0. Chọn nhãn đa số là 1."
+    }
+]

@@ -1,0 +1,27 @@
+# Python virtual environments & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+
+# Streamlit local configs & caches
+.streamlit/config.toml
+.streamlit/secrets.toml
+
+# IDE settings
+.vscode/
+.idea/
+
+# Local MNIST dataset folder downloaded during runtime
+data/
+
+# Context & todo file (private to model and user, excluded from git)
+PROJECT_CONTEXT.md
+
+# OS specific files
+.DS_Store
+Thumbs.db
