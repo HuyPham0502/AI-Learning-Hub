@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Mặc dù có tên là 'Regression', Logistic Regression được dùng chủ yếu cho bài toán nào?",
+    "options": [
+      "Hồi quy dự đoán giá cổ phiếu liên tục",
+      "Phân loại (đặc biệt là phân loại nhị phân)",
+      "Giảm chiều dữ liệu",
+      "Phân cụm không giám sát"
+    ],
+    "answer": 1,
+    "explanation": "Logistic Regression là thuật toán phân loại (Classification), thường dùng cho bài toán phân loại nhị phân (0 hoặc 1)."
+  },
+  {
+    "question": "Hàm kích hoạt Sigmoid σ(z) = 1 / (1 + e^(-z)) biến đổi đầu vào z thành giá trị nằm trong khoảng nào?",
+    "options": [
+      "(-∞, +∞)",
+      "[-1, 1]",
+      "(0, 1)",
+      "[0, +∞)"
+    ],
+    "answer": 2,
+    "explanation": "Hàm Sigmoid nén mọi giá trị thực z về khoảng (0, 1), nhờ đó có thể diễn giải đầu ra như xác suất thuộc lớp 1."
+  },
+  {
+    "question": "Với ngưỡng phân loại mặc định là 0.5, khi nào hàm Sigmoid cho kết quả σ(z) = 0.5?",
+    "options": [
+      "Khi z = 0",
+      "Khi z = 1",
+      "Khi z → +∞",
+      "Khi z = -1"
+    ],
+    "answer": 0,
+    "explanation": "Tại z = 0, σ(0) = 1 / (1 + e^0) = 1 / (1 + 1) = 0.5. Đây chính là ranh giới quyết định (Decision Boundary) mặc định."
+  },
+  {
+    "question": "Tại sao Logistic Regression sử dụng hàm mất mát Binary Cross-Entropy thay vì MSE?",
+    "options": [
+      "Vì MSE không tính được trên số thực",
+      "Vì kết hợp Sigmoid với MSE tạo ra hàm không lồi (non-convex), dễ bị kẹt ở cực tiểu địa phương",
+      "Vì Binary Cross-Entropy không cần dùng Gradient Descent",
+      "Vì MSE chỉ dùng được khi có trên 10 lớp"
+    ],
+    "answer": 1,
+    "explanation": "Kết hợp hàm phi tuyến Sigmoid với MSE làm hàm mất mát có nhiều cực tiểu địa phương, còn Binary Cross-Entropy tạo hàm lồi đối với w, b và phạt rất nặng các dự đoán sai tự tin."
+  },
+  {
+    "question": "Trong Binary Cross-Entropy, nếu nhãn thật y = 1 và mô hình dự đoán ŷ tiến gần về 0, giá trị hàm mất mát sẽ như thế nào?",
+    "options": [
+      "Tiến gần về 0",
+      "Bằng 0.5",
+      "Tăng rất lớn (tiến ra +∞)",
+      "Trở thành số âm"
+    ],
+    "answer": 2,
+    "explanation": "Khi y = 1, thành phần mất mát là -log(ŷ). Khi ŷ → 0, -log(ŷ) → +∞, phạt cực nặng dự đoán sai lệch."
+  }
+]

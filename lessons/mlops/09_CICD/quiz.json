@@ -1,0 +1,46 @@
+[
+  {
+    "question": "CI trong CI/CD là viết tắt của cụm từ nào và đảm nhiệm vai trò gì?",
+    "options": [
+      "Continuous Integration — quy trình tự động kiểm tra code (lỗi, tiêu chuẩn coding, ảnh hưởng sản phẩm) mỗi khi đẩy code lên GitHub",
+      "Continuous Installation — tự động cài đặt phần mềm lên máy người dùng",
+      "Code Inspection — kiểm tra code hoàn toàn thủ công bằng mắt thường",
+      "Cloud Infrastructure — thuê máy chủ đám mây"
+    ],
+    "answer": 0,
+    "explanation": "CI (Continuous Integration) là quy trình tự động kiểm tra code mỗi khi lập trình viên đẩy code lên repository."
+  },
+  {
+    "question": "CD trong CI/CD là viết tắt của cụm từ nào?",
+    "options": [
+      "Code Debugging",
+      "Continuous Delivery / Continuous Deployment",
+      "Container Development",
+      "Central Database"
+    ],
+    "answer": 1,
+    "explanation": "CD là viết tắt của Continuous Delivery / Continuous Deployment, quá trình tự động triển khai sản phẩm sau khi đã vượt qua vòng kiểm tra CI."
+  },
+  {
+    "question": "Kiểu triển khai nào cho phép đưa phiên bản mới cho một nhóm nhỏ người dùng trải nghiệm trước, nếu ổn mới mở rộng ra toàn bộ người dùng?",
+    "options": [
+      "Blue/Green Deployment",
+      "Canary Deployment",
+      "Local Deployment",
+      "Manual Deployment"
+    ],
+    "answer": 1,
+    "explanation": "Canary Deployment triển khai trước phiên bản mới cho một lượng nhỏ người dùng để kiểm chứng phản hồi rồi mới triển khai cho toàn bộ."
+  },
+  {
+    "question": "Đặc điểm chính của Blue/Green Deployment là gì?",
+    "options": [
+      "Tắt hẳn phiên bản cũ trước khi cài phiên bản mới",
+      "Giữ phiên bản cũ chạy đồng thời triển khai phiên bản mới song song; nếu lỗi có thể chuyển ngược lại bản cũ nhanh chóng",
+      "Chỉ triển khai vào ban đêm",
+      "Không cần kiểm tra lỗi ở vòng CI"
+    ],
+    "answer": 1,
+    "explanation": "Blue/Green Deployment chạy song song bản cũ và bản mới, giúp chuyển đổi qua lại tức thì nếu phát hiện lỗi ở phiên bản mới."
+  }
+]

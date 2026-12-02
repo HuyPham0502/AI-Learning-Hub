@@ -1,0 +1,68 @@
+[
+  {
+    "question": "Git và GitHub khác nhau cơ bản ở điểm nào?",
+    "options": [
+      "Git là kho lưu trữ trực tuyến trên cloud, GitHub là phần mềm chạy offline",
+      "Git là công cụ quản lý phiên bản chạy trên máy local (hoạt động offline), còn GitHub là nền tảng lưu trữ trực tuyến để chia sẻ và làm việc nhóm",
+      "Git chỉ dùng cho Windows, GitHub chỉ dùng cho Linux",
+      "Git và GitHub là hai tên gọi của cùng một phần mềm"
+    ],
+    "answer": 1,
+    "explanation": "Git là chương trình quản lý phiên bản phân tán chạy cục bộ trên máy tính, trong khi GitHub là dịch vụ lưu trữ remote repository trực tuyến."
+  },
+  {
+    "question": "Ba khu vực cốt lõi trong luồng hoạt động của Git theo đúng thứ tự là gì?",
+    "options": [
+      "Staging Area → Working Directory → Repository",
+      "Repository → Working Directory → Staging Area",
+      "Working Directory → Staging Area → Repository",
+      "Remote Repository → Staging Area → Working Directory"
+    ],
+    "answer": 2,
+    "explanation": "Bạn chỉnh sửa code ở Working Directory, dùng git add để đưa vào Staging Area (khu vực chờ), rồi dùng git commit để lưu snapshot vào Repository."
+  },
+  {
+    "question": "Khi cấu hình Git (`git config`), nếu có xung đột giữa 3 cấp độ system, global và local, cấp độ nào sẽ thắng (ưu tiên cao nhất)?",
+    "options": [
+      "system",
+      "global",
+      "local",
+      "Cả 3 có mức ưu tiên ngang nhau"
+    ],
+    "answer": 2,
+    "explanation": "Quy định càng gần dự án hiện tại càng được ưu tiên: local đè global, và global đè system."
+  },
+  {
+    "question": "Nếu bạn lỡ dùng `git add` đưa nhầm một file vào Staging Area và muốn đưa nó trở lại Working Directory (vẫn giữ nội dung đã sửa), bạn dùng lệnh nào?",
+    "options": [
+      "git commit -m 'undo'",
+      "git restore --staged <tên-file>",
+      "git diff --staged",
+      "git branch -a"
+    ],
+    "answer": 1,
+    "explanation": "Lệnh `git restore --staged <tên-file>` giúp unstage file khỏi Staging Area về lại Working Directory mà không làm mất các thay đổi trong file."
+  },
+  {
+    "question": "Theo bài học, lệnh `git pull` tương đương với sự kết hợp của hai lệnh nào?",
+    "options": [
+      "git add + git commit",
+      "git fetch + git merge",
+      "git branch + git push",
+      "git status + git diff"
+    ],
+    "answer": 1,
+    "explanation": "`git pull` vừa tải các commit mới nhất từ remote về (`git fetch`) vừa gộp thẳng vào nhánh hiện tại (`git merge`)."
+  },
+  {
+    "question": "Trong làm việc nhóm trên GitHub, Pull Request (PR) có vai trò gì?",
+    "options": [
+      "Xóa vĩnh viễn một nhánh trên local",
+      "Tạo một cặp SSH key mới",
+      "Đề xuất xin gộp nhánh của bạn vào nhánh chính (như main) để thành viên khác review trước khi merge",
+      "Tự động cài đặt Git trên máy tính mới"
+    ],
+    "answer": 2,
+    "explanation": "Pull Request là yêu cầu gộp nhánh đang ở trạng thái chờ để các thành viên khác xem xét, nhận xét (comment), approve trước khi gộp vào nhánh đích."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Random Forest thuộc nhóm phương pháp Ensemble Learning nào?",
+    "options": [
+      "Boosting (huấn luyện tuần tự để sửa lỗi cây trước)",
+      "Bagging (huấn luyện nhiều cây song song trên các tập mẫu Bootstrap)",
+      "Clustering (phân cụm không giám sát)",
+      "Dimensionality Reduction (giảm chiều dữ liệu)"
+    ],
+    "answer": 1,
+    "explanation": "Random Forest hoạt động theo cơ chế Bagging (Bootstrap Aggregating), xây dựng nhiều cây quyết định song song và độc lập nhau."
+  },
+  {
+    "question": "Lấy mẫu Bootstrap (Bootstrap Sampling) có đặc điểm gì?",
+    "options": [
+      "Chia đều dữ liệu thành các phần không trùng lặp nhau",
+      "Lấy mẫu ngẫu nhiên có hoàn lại từ tập dữ liệu gốc",
+      "Chỉ lấy các điểm dữ liệu nằm ở biên",
+      "Loại bỏ ngẫu nhiên 50% số lượng cột đặc trưng"
+    ],
+    "answer": 1,
+    "explanation": "Bootstrap Sampling rút ngẫu nhiên có hoàn lại N mẫu từ tập gốc, nghĩa là một mẫu có thể xuất hiện nhiều lần trong cùng một tập con huấn luyện."
+  },
+  {
+    "question": "Tại sao Random Forest lại áp dụng Feature Randomness (chỉ xét một tập con ngẫu nhiên các đặc trưng tại mỗi nút chia)?",
+    "options": [
+      "Để giúp các cây trở nên đa dạng, tránh việc mọi cây đều chọn chung một đặc trưng mạnh nhất",
+      "Để giảm số lượng cây trong rừng xuống còn 1 cây",
+      "Để bắt buộc mọi cây phải có độ sâu bằng 1 (Stump)",
+      "Để biến bài toán phân loại thành bài toán hồi quy"
+    ],
+    "answer": 0,
+    "explanation": "Feature Randomness giúp giảm sự tương quan (decorrelate) giữa các cây, tránh việc tất cả các cây đều phụ thuộc vào một đặc trưng trội và bị giống nhau."
+  },
+  {
+    "question": "Khi dự đoán cho bài toán Phân loại (Classification), Random Forest tổng hợp kết quả từ các cây bằng cách nào?",
+    "options": [
+      "Chỉ lấy kết quả của cây cuối cùng",
+      "Lấy trung bình cộng xác suất rồi nhân với trọng số của cây đầu tiên",
+      "Majority Voting (Bỏ phiếu đa số)",
+      "Chọn kết quả của cây có độ sâu nhỏ nhất"
+    ],
+    "answer": 2,
+    "explanation": "Với bài toán phân loại, Random Forest dùng cơ chế Majority Voting — nhãn nào được nhiều cây bình chọn nhất sẽ là kết quả cuối cùng."
+  },
+  {
+    "question": "So với một cây Decision Tree đơn lẻ, ưu điểm nổi bật nhất của Random Forest là gì?",
+    "options": [
+      "Dễ vẽ và dễ đọc từng nhánh bằng mắt thường hơn",
+      "Giảm mạnh hiện tượng Overfitting (học vẹt) và cho kết quả ổn định hơn",
+      "Tốn ít bộ nhớ RAM hơn một cây đơn lẻ",
+      "Có thể ngoại suy chính xác ngoài dải dữ liệu huấn luyện trong hồi quy"
+    ],
+    "answer": 1,
+    "explanation": "Việc kết hợp nhiều cây đa dạng giúp triệt tiêu phương sai cao của từng cây đơn lẻ, từ đó giảm mạnh Overfitting."
+  }
+]

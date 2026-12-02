@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Linear Regression phù hợp nhất với loại bài toán nào sau đây?",
+    "options": [
+      "Phân loại ảnh chó và mèo",
+      "Dự đoán giá trị liên tục như giá nhà, nhiệt độ",
+      "Phân cụm khách hàng không có nhãn",
+      "Phát hiện email spam (Có/Không)"
+    ],
+    "answer": 1,
+    "explanation": "Linear Regression là mô hình hồi quy dùng để dự đoán các giá trị số liên tục (Regression), không phải bài toán phân loại hay phân cụm."
+  },
+  {
+    "question": "Trong phương trình Linear Regression ŷ = w^T x + b, thành phần b (bias) có vai trò gì?",
+    "options": [
+      "Quyết định tốc độ học của thuật toán",
+      "Là hàm mất mát để đo sai số",
+      "Giúp đường thẳng dịch chuyển linh hoạt, không bị ép đi qua gốc tọa độ",
+      "Là số lượng đặc trưng đầu vào của mô hình"
+    ],
+    "answer": 2,
+    "explanation": "Bias (hệ số tự do) cho phép đường hồi quy dịch chuyển lên xuống theo trục tung, giúp mô hình khớp dữ liệu tốt hơn thay vì luôn phải đi qua gốc tọa độ (0, 0)."
+  },
+  {
+    "question": "Tại sao hàm mất mát MSE (Mean Squared Error) lại bình phương sai số (y - ŷ)²?",
+    "options": [
+      "Để sai số âm và dương không triệt tiêu nhau, đồng thời phạt nặng các sai số lớn",
+      "Để biến kết quả dự đoán thành xác suất từ 0 đến 1",
+      "Để loại bỏ hoàn toàn các điểm nhiễu (outlier)",
+      "Để mô hình không cần sử dụng đạo hàm khi tối ưu"
+    ],
+    "answer": 0,
+    "explanation": "Bình phương sai số giúp mọi sai số đều không âm (tránh triệt tiêu khi cộng), phạt nặng hơn các điểm lệch lớn và giúp hàm mất mát trơn, dễ lấy đạo hàm."
+  },
+  {
+    "question": "Trong thuật toán Gradient Descent, điều gì xảy ra nếu chọn Learning Rate (η) quá lớn?",
+    "options": [
+      "Mô hình luôn hội tụ nhanh hơn và chính xác hơn",
+      "Bước cập nhật có thể vọt qua điểm cực tiểu khiến hàm mất mát không hội tụ",
+      "Trọng số w sẽ tự động bằng 0",
+      "Hàm mất mát sẽ chuyển từ MSE sang Cross-Entropy"
+    ],
+    "answer": 1,
+    "explanation": "Khi Learning Rate quá lớn, mỗi bước nhảy cập nhật tham số quá mạnh có thể vượt qua đáy thung lũng của hàm mất mát, gây dao động hoặc phân kỳ."
+  },
+  {
+    "question": "Dưới góc nhìn Deep Learning, Linear Regression tương đương với cấu trúc nào?",
+    "options": [
+      "Một mạng CNN nhiều lớp tích chập",
+      "Một nơ-ron đơn lẻ không có hàm kích hoạt phi tuyến",
+      "Một rừng gồm nhiều cây quyết định",
+      "Một mô hình học không giám sát"
+    ],
+    "answer": 1,
+    "explanation": "Linear Regression tính tổng có trọng số cộng bias (z = w^T x + b) và xuất trực tiếp kết quả, tương đương với một nơ-ron đơn lẻ với hàm kích hoạt đồng nhất."
+  }
+]

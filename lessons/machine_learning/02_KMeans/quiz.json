@@ -1,0 +1,57 @@
+[
+  {
+    "question": "KMeans thuộc nhóm phương pháp học máy nào?",
+    "options": [
+      "Học có giám sát (Supervised Learning)",
+      "Học không giám sát (Unsupervised Learning)",
+      "Học tăng cường (Reinforcement Learning)",
+      "Học bán giám sát (Semi-Supervised Learning)"
+    ],
+    "answer": 1,
+    "explanation": "KMeans là thuật toán học không giám sát (Unsupervised Learning), tự động gom nhóm dữ liệu mà không cần nhãn có sẵn."
+  },
+  {
+    "question": "Trong thuật toán KMeans, bước đầu tiên cần thực hiện là gì?",
+    "options": [
+      "Tính trung bình cộng toàn bộ dữ liệu",
+      "Khởi tạo k tâm cụm (centroids)",
+      "Sắp xếp dữ liệu theo thứ tự tăng dần",
+      "Xóa các điểm dữ liệu ngoại lai"
+    ],
+    "answer": 1,
+    "explanation": "Bước 1 của KMeans là khởi tạo k centroids đại diện cho k cụm ban đầu."
+  },
+  {
+    "question": "KMeans gán một điểm dữ liệu x_i vào cụm j dựa trên tiêu chí nào?",
+    "options": [
+      "Khoảng cách Euclidean từ x_i đến centroid c_j là lớn nhất",
+      "Khoảng cách Euclidean từ x_i đến centroid c_j là nhỏ nhất",
+      "Chọn ngẫu nhiên một cụm bất kỳ",
+      "Cụm j có ít điểm dữ liệu nhất"
+    ],
+    "answer": 1,
+    "explanation": "Mỗi điểm dữ liệu được gán nhãn của tâm cụm (centroid) có khoảng cách Euclidean đến nó nhỏ nhất."
+  },
+  {
+    "question": "Sau khi gán nhãn cho tất cả các điểm dữ liệu, KMeans cập nhật lại vị trí các centroids bằng cách nào?",
+    "options": [
+      "Chọn điểm có giá trị lớn nhất trong mỗi cụm",
+      "Giữ nguyên vị trí ban đầu không đổi",
+      "Tính trung bình cộng tọa độ của tất cả các điểm thuộc cụm đó",
+      "Chọn điểm nằm gần gốc tọa độ nhất"
+    ],
+    "answer": 2,
+    "explanation": "Ở bước 4, mỗi centroid mới được tính lại bằng trung bình cộng các điểm dữ liệu hiện đang thuộc cụm đó: c_j = (1/|C_j|) * sum(x_i)."
+  },
+  {
+    "question": "Thuật toán KMeans dừng lại khi nào?",
+    "options": [
+      "Chỉ sau đúng 1 lần tính khoảng cách",
+      "Khi các tâm cụm không còn thay đổi (hội tụ) hoặc đạt đến số vòng lặp tối đa",
+      "Khi số cụm k bằng số lượng điểm dữ liệu",
+      "Khi tất cả điểm dữ liệu đều có khoảng cách bằng 0"
+    ],
+    "answer": 1,
+    "explanation": "KMeans lặp lại quá trình gán nhãn và cập nhật tâm cụm cho đến khi hội tụ (tâm/nhãn không đổi) hoặc hết số vòng lặp tối đa."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Sự khác biệt cốt lõi giữa AdaBoost (Boosting) và Random Forest (Bagging) là gì?",
+    "options": [
+      "AdaBoost huấn luyện các cây tuần tự để cây sau sửa lỗi cho cây trước, còn Random Forest huấn luyện song song",
+      "AdaBoost chỉ dùng cho hồi quy, Random Forest chỉ dùng cho phân loại",
+      "Trong AdaBoost, mọi cây đều có tiếng nói bằng nhau tuyệt đối",
+      "Random Forest chỉ sử dụng các Stump có độ sâu bằng 1"
+    ],
+    "answer": 0,
+    "explanation": "Boosting xây dựng các weak learners một cách tuần tự: mỗi mô hình sau tập trung vào các mẫu bị mô hình trước đoán sai, và mỗi learner có trọng số đóng góp (Amount of Say) khác nhau."
+  },
+  {
+    "question": "Trong bài học AdaBoost, thuật ngữ 'Stump' dùng để chỉ loại cây nào?",
+    "options": [
+      "Một cây quyết định phát triển sâu hết mức",
+      "Một cây gồm đúng 1 root node và 2 leaf nodes (độ sâu = 1)",
+      "Một cây chỉ chứa toàn leaf nodes",
+      "Cây có sai số bằng 0 trên toàn bộ tập dữ liệu"
+    ],
+    "answer": 1,
+    "explanation": "Stump là một cây quyết định siêu đơn giản chỉ gồm 1 nút gốc (1 điều kiện chia) và 2 nút lá, đóng vai trò là weak learner trong AdaBoost."
+  },
+  {
+    "question": "Trong công thức Amount of Say: α_t = (1/2) * ln((1 - ε_t) / ε_t), nếu weighted error ε_t của một weak learner càng thấp thì trọng số α_t sẽ như thế nào?",
+    "options": [
+      "α_t càng nhỏ (thậm chí bằng 0)",
+      "α_t càng lớn (có tiếng nói lớn hơn trong quyết định cuối cùng)",
+      "α_t luôn không đổi bằng 1",
+      "α_t trở thành số âm"
+    ],
+    "answer": 1,
+    "explanation": "Khi ε_t càng nhỏ, tỷ số (1 - ε_t)/ε_t càng lớn, kéo theo α_t càng lớn. Weak learner dự đoán càng chính xác thì tiếng nói trong Weighted Voting càng cao."
+  },
+  {
+    "question": "Sau mỗi vòng lặp huấn luyện trong AdaBoost, trọng số w_i của các mẫu dữ liệu (samples) được cập nhật như thế nào?",
+    "options": [
+      "Giữ nguyên bằng 1/n ở mọi vòng lặp",
+      "Tăng trọng số tương đối cho các mẫu bị phân loại sai và giảm cho các mẫu phân loại đúng",
+      "Xóa bỏ hoàn toàn các mẫu bị phân loại sai",
+      "Tăng trọng số cho các mẫu phân loại đúng để bỏ qua mẫu sai"
+    ],
+    "answer": 1,
+    "explanation": "Cơ chế Sample Weight tăng trọng số của những mẫu bị đoán sai để các weak learners tiếp theo ưu tiên tập trung học đúng chúng."
+  },
+  {
+    "question": "Dự đoán cuối cùng H(x) của AdaBoost được tính bằng cách nào?",
+    "options": [
+      "Chọn kết quả của Stump đầu tiên",
+      "Bỏ phiếu bình đẳng giữa tất cả các Stump",
+      "Weighted Voting: lấy dấu của tổng có trọng số Σ α_t * h_t(x)",
+      "Lấy giá trị trung bình cộng của trọng số mẫu w_i"
+    ],
+    "answer": 2,
+    "explanation": "AdaBoost kết hợp các weak learners bằng Weighted Voting theo công thức H(x) = sign(Σ α_t * h_t(x))."
+  }
+]

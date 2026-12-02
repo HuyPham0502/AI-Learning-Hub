@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Decision Tree có thể xử lý được những dạng dữ liệu nào sau đây?",
+    "options": [
+      "Chỉ xử lý được dữ liệu liên tục (Numerical Data)",
+      "Chỉ xử lý được dữ liệu rời rạc (Categorical Data)",
+      "Cả dữ liệu rời rạc, dữ liệu liên tục và dữ liệu hỗn hợp",
+      "Chỉ xử lý được dữ liệu hình ảnh"
+    ],
+    "answer": 2,
+    "explanation": "Decision Tree có thể áp dụng cho cả bài toán phân loại và hồi quy, đồng thời xử lý được dữ liệu rời rạc, liên tục và hỗn hợp."
+  },
+  {
+    "question": "Trong cấu trúc của Decision Tree, node nào chứa kết quả dự đoán cuối cùng và không có nhánh con?",
+    "options": [
+      "Root node (node gốc)",
+      "Internal node (node nội bộ)",
+      "Leaf node (node lá)",
+      "Decision node (node quyết định)"
+    ],
+    "answer": 2,
+    "explanation": "Leaf node (node lá) là điểm kết thúc của cây, không phân tách tiếp và đại diện cho kết quả dự đoán cuối cùng."
+  },
+  {
+    "question": "Một node được gọi là 'pure node' (node thuần khiết) khi nào?",
+    "options": [
+      "Khi tất cả các mẫu dữ liệu trong node đều thuộc cùng một class",
+      "Khi node đó có đúng 50% class A và 50% class B",
+      "Khi node đó nằm ở độ sâu max_depth",
+      "Khi node đó là Root node"
+    ],
+    "answer": 0,
+    "explanation": "Pure node là node mà toàn bộ các mẫu sau khi tách đều thuộc về một nhãn duy nhất (ví dụ 10/10 người đều Đi xem phim), lúc này Gini Impurity bằng 0."
+  },
+  {
+    "question": "Theo công thức Gini(D) = 1 - Σ(p_i)², nếu một node là thuần khiết (100% thuộc 1 class, p_1 = 1), giá trị Gini Impurity bằng bao nhiêu?",
+    "options": [
+      "1",
+      "0.5",
+      "0",
+      "0.25"
+    ],
+    "answer": 2,
+    "explanation": "Khi p_1 = 1, Gini(D) = 1 - 1² = 0, thể hiện độ hỗn tạp bằng 0 (thuần khiết hoàn toàn)."
+  },
+  {
+    "question": "Trong phần Entropy, mối quan hệ giữa xác suất xuất hiện P(x) của một biến cố và độ ngạc nhiên là gì?",
+    "options": [
+      "Xác suất càng cao thì độ ngạc nhiên càng cao",
+      "Xác suất càng cao thì độ ngạc nhiên càng thấp và ngược lại",
+      "Độ ngạc nhiên luôn bằng 1 với mọi xác suất",
+      "Không có mối liên hệ nào giữa xác suất và độ ngạc nhiên"
+    ],
+    "answer": 1,
+    "explanation": "Biến cố càng hiếm gặp (xác suất P(x) thấp) thì khi xảy ra càng gây bất ngờ (độ ngạc nhiên cao), và ngược lại."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Trong lý thuyết xác suất, không gian mẫu (ký hiệu Ω) là gì?",
+    "options": [
+      "Một biến cố đơn lẻ có xác suất bằng 0",
+      "Tập hợp chứa tất cả các kết quả có thể xảy ra của phép thử",
+      "Phần bù của một biến cố bất kỳ",
+      "Xác suất có điều kiện của hai biến cố"
+    ],
+    "answer": 1,
+    "explanation": "Không gian mẫu (Ω) là tập hợp tất cả các kết quả (biến cố) có thể xuất hiện, ví dụ khi tung xúc xắc là {1, 2, 3, 4, 5, 6}."
+  },
+  {
+    "question": "Cho A = {1, 3, 5} và B = {3, 4, 5, 6}. Phép giao A ∩ B cho kết quả nào?",
+    "options": [
+      "{1, 2, 3, 4, 5, 6}",
+      "{1, 4, 6}",
+      "{3, 5}",
+      "∅"
+    ],
+    "answer": 2,
+    "explanation": "Phép giao (Intersection) lấy ra các phần tử chung có mặt ở cả hai tập hợp A và B, nên A ∩ B = {3, 5}."
+  },
+  {
+    "question": "Với không gian mẫu Ω = {1, 2, 3, 4, 5, 6} và biến cố A = {1, 3, 5}, phần bù A^c (hay Ā) là tập nào?",
+    "options": [
+      "{1, 3, 5}",
+      "{2, 4, 6}",
+      "{1, 2, 3, 4, 5, 6}",
+      "{3, 5}"
+    ],
+    "answer": 1,
+    "explanation": "Phần bù của A là các phần tử còn lại trong không gian mẫu Ω mà không nằm trong A: Ω - A = {2, 4, 6}."
+  },
+  {
+    "question": "Hai biến cố A và B được gọi là xung khắc (mutually exclusive) khi nào?",
+    "options": [
+      "Khi P(A) = P(B)",
+      "Khi A ∪ B = ∅",
+      "Khi A ∩ B = ∅ (không thể xảy ra đồng thời)",
+      "Khi P(A) + P(B) = 0"
+    ],
+    "answer": 2,
+    "explanation": "Hai biến cố xung khắc khi xảy ra biến cố này thì không thể xảy ra biến cố kia, tức giao của chúng là tập rỗng (A ∩ B = ∅)."
+  },
+  {
+    "question": "Công thức nào biểu diễn đúng xác suất có điều kiện P(A|B)?",
+    "options": [
+      "P(A|B) = P(A) + P(B)",
+      "P(A|B) = P(A ∩ B) / P(B)",
+      "P(A|B) = P(A ∪ B) / P(A)",
+      "P(A|B) = 1 - P(A)"
+    ],
+    "answer": 1,
+    "explanation": "Xác suất xảy ra biến cố A khi biết B đã xảy ra được tính bằng P(A|B) = P(A ∩ B) / P(B)."
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Trong mảng NumPy 2 chiều (ma trận), trục axis = 0 và axis = 1 lần lượt tương ứng với chiều nào?",
+    "options": [
+      "axis = 0 là chiều ngang (hàng), axis = 1 là chiều dọc (cột)",
+      "axis = 0 là chiều dọc (cột), axis = 1 là chiều ngang (hàng)",
+      "Cả hai đều là chiều dọc",
+      "axis = 0 chỉ dùng cho mảng 1 chiều"
+    ],
+    "answer": 1,
+    "explanation": "Trong ma trận NumPy 2D, axis = 0 biểu diễn chiều dọc (theo các cột) và axis = 1 biểu diễn chiều ngang (theo các hàng)."
+  },
+  {
+    "question": "Hàm nào trong NumPy dùng để tạo một mảng gồm các số cách đều nhau trong khoảng [start, stop] với số lượng phần tử cho trước?",
+    "options": [
+      "np.zeros()",
+      "np.eye()",
+      "np.linspace()",
+      "np.flatten()"
+    ],
+    "answer": 2,
+    "explanation": "np.linspace(start, stop, num) tạo ra mảng gồm đúng num phần tử cách đều nhau từ start đến stop."
+  },
+  {
+    "question": "Hàm nào dùng để tạo một ma trận đơn vị (đường chéo chính là 1, các phần tử khác là 0)?",
+    "options": [
+      "np.ones()",
+      "np.eye()",
+      "np.arange()",
+      "np.reshape()"
+    ],
+    "answer": 1,
+    "explanation": "np.eye(n) tạo ma trận đơn vị kích thước n x n."
+  },
+  {
+    "question": "Nếu ma trận A có kích thước (3, 4) và ma trận B có kích thước (4, 2), kết quả của np.matmul(A, B) sẽ có kích thước bao nhiêu?",
+    "options": [
+      "(4, 4)",
+      "(3, 2)",
+      "(2, 3)",
+      "Không nhân được"
+    ],
+    "answer": 1,
+    "explanation": "Theo quy tắc nhân ma trận, (m, p) x (p, n) trả về ma trận có kích thước (m, n), tức là (3, 2)."
+  },
+  {
+    "question": "Để tính định thức (determinant) và ma trận nghịch đảo (inverse) trong NumPy, ta sử dụng module con nào?",
+    "options": [
+      "np.random",
+      "np.linalg",
+      "np.math",
+      "np.array"
+    ],
+    "answer": 1,
+    "explanation": "Các phép toán đại số tuyến tính như det() và inv() nằm trong numpy.linalg (np.linalg.det, np.linalg.inv)."
+  }
+]
