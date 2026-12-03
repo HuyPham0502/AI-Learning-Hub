@@ -1,0 +1,57 @@
+[
+  {
+    "question": "Trong Gradient Boosting, mỗi cây quyết định mới được huấn luyện để dự đoán đại lượng nào?",
+    "options": [
+      "Nhãn gốc y_i với trọng số mẫu bằng nhau",
+      "Phần dư (Residual / Pseudo-residual) còn sót lại từ tổng hợp các cây trước",
+      "Giá trị trung bình của toàn bộ các đặc trưng đầu vào",
+      "Xác suất xuất hiện của Root Node"
+    ],
+    "answer": 1,
+    "explanation": "Khác với AdaBoost (cập nhật trọng số mẫu), Gradient Boosting huấn luyện cây mới trực tiếp trên phần dư (sai số còn lại) của mô hình ở bước trước."
+  },
+  {
+    "question": "Với bài toán hồi quy dùng hàm mất mát MSE = 1/2 * (y - ŷ)², đạo hàm âm -∂L/∂ŷ chính là gì?",
+    "options": [
+      "Tổng các trọng số của cây",
+      "Phần dư (y - ŷ)",
+      "Learning rate η",
+      "Gini Impurity"
+    ],
+    "answer": 1,
+    "explanation": "Đạo hàm của 1/2*(y - ŷ)² theo ŷ là -(y - ŷ), nên đạo hàm âm (negative gradient) chính là (y - ŷ) — tức phần dư."
+  },
+  {
+    "question": "Vai trò của Learning Rate (η) trong công thức cập nhật F_m(x) = F_{m-1}(x) + η · h_m(x) là gì?",
+    "options": [
+      "Tăng độ sâu tối đa của từng cây lên vô hạn",
+      "Kiểm soát mức đóng góp của mỗi cây mới, giúp giảm nguy cơ Overfitting",
+      "Loại bỏ hoàn toàn các cây có sai số nhỏ",
+      "Chuyển bài toán từ hồi quy sang phân cụm"
+    ],
+    "answer": 1,
+    "explanation": "Learning Rate nhỏ (kỹ thuật Shrinkage) thu nhỏ bước đóng góp của từng cây mới, giúp mô hình học từ từ và tránh học vẹt dữ liệu huấn luyện."
+  },
+  {
+    "question": "Trong bài toán hồi quy với MSE, dự đoán khởi tạo F_0(x) ban đầu thường được chọn là gì?",
+    "options": [
+      "Giá trị lớn nhất của tập dữ liệu",
+      "Trung bình cộng (mean) của các giá trị mục tiêu y",
+      "Số 0 cố định trong mọi trường hợp",
+      "Độ lệch chuẩn của đặc trưng đầu vào"
+    ],
+    "answer": 1,
+    "explanation": "Giá trị hằng số tối thiểu hóa tổng bình phương sai số (MSE) trên toàn tập huấn luyện chính là trung bình cộng ȳ."
+  },
+  {
+    "question": "Nhược điểm chính của Gradient Boosting so với Random Forest là gì?",
+    "options": [
+      "Không thể dùng cho bài toán hồi quy",
+      "Các cây được xây dựng tuần tự nên khó huấn luyện song song giữa các cây như Random Forest",
+      "Chỉ sử dụng được với dữ liệu hình ảnh",
+      "Không có tham số điều chỉnh tốc độ học"
+    ],
+    "answer": 1,
+    "explanation": "Vì cây sau phụ thuộc vào phần dư của cây trước, Gradient Boosting phải chạy tuần tự theo từng cây chứ không thể chạy độc lập hoàn toàn như Bagging/Random Forest."
+  }
+]

@@ -1,20 +1,79 @@
 [
   {
-    "question": "Trong hồi quy tuyến tính, giả định quan trọng nhất về mối quan hệ giữa biến độc lập và biến phụ thuộc là gì?",
-    "options": ["Quan hệ phi tuyến tính", "Quan hệ tuyến tính", "Quan hệ độc lập hoàn toàn", "Không có giả định nào"],
-    "answer": 1,
-    "explanation": "Hồi quy tuyến tính giả định rằng tồn tại một mối quan hệ tuyến tính (đường thẳng) giữa biến đầu vào (X) và biến mục tiêu (y)."
+    "question": "Trong Deep Learning, dữ liệu ảnh màu RGB thường được biểu diễn dưới dạng đối tượng toán học nào?",
+    "options": [
+      "Scalar (0D)",
+      "Vector (1D)",
+      "Matrix (2D)",
+      "Tensor (3D trở lên)"
+    ],
+    "answer": 3,
+    "explanation": "Một bức ảnh màu RGB có chiều cao, chiều rộng và 3 kênh màu (H × W × 3), tức là một Tensor 3 chiều (hoặc 4 chiều khi gộp thành batch)."
   },
   {
-    "question": "Hàm mất mát (Loss Function) phổ biến nhất được sử dụng để tối ưu hóa trong hồi quy tuyến tính là:",
-    "options": ["Cross-Entropy Loss", "Hinge Loss", "Mean Squared Error (MSE)", "Huber Loss"],
+    "question": "Chuẩn L2 (Euclidean Norm) của một vector thường được dùng trong Machine Learning để làm gì?",
+    "options": [
+      "Đo khoảng cách Euclid giữa các điểm dữ liệu và làm L2 Regularization (Weight Decay)",
+      "Thay thế hoàn toàn hàm kích hoạt Sigmoid",
+      "Chuyển ma trận chữ nhật thành ma trận đơn vị",
+      "Tính xác suất có điều kiện P(A|B)"
+    ],
+    "answer": 0,
+    "explanation": "L2 Norm đo độ dài/khoảng cách Euclid trong KNN, KMeans và được dùng trong L2 Regularization để giữ trọng số nhỏ, hạn chế Overfitting."
+  },
+  {
+    "question": "Điều kiện để phép nhân hai ma trận A · B thực hiện được là gì?",
+    "options": [
+      "A và B phải là hai ma trận vuông cùng kích thước",
+      "Số cột của ma trận A phải bằng số hàng của ma trận B",
+      "Định thức của cả hai ma trận phải bằng 0",
+      "Số hàng của A phải bằng số cột của B"
+    ],
+    "answer": 1,
+    "explanation": "Để nhân ma trận A kích thước (m × p) với ma trận B kích thước (p × n), số cột của A (p) phải bằng số hàng của B (p), kết quả thu được có kích thước (m × n)."
+  },
+  {
+    "question": "Ý nghĩa của Vector riêng (Eigenvector) và Trị riêng (Eigenvalue) trong phép biến đổi Av = λv là gì?",
+    "options": [
+      "Vector v bị xoay 90 độ sau khi nhân với A",
+      "Vector v giữ nguyên phương (chỉ co giãn theo hệ số λ) khi chịu tác động của ma trận A",
+      "Ma trận A luôn biến mọi vector thành vector 0",
+      "Chỉ áp dụng được cho Tensor 4 chiều"
+    ],
+    "answer": 1,
+    "explanation": "Vector riêng là những hướng đặc biệt không bị đổi phương dưới phép biến đổi tuyến tính A, chỉ thay đổi độ dài theo trị riêng λ — đây là nền tảng của thuật toán PCA."
+  },
+  {
+    "question": "Trong Deep Learning, Quy tắc dây chuyền (Chain Rule) là nền tảng toán học trực tiếp của thuật toán nào?",
+    "options": [
+      "K-Means Clustering",
+      "Bootstrap Sampling",
+      "Lan truyền ngược (Backpropagation)",
+      "Majority Voting"
+    ],
     "answer": 2,
-    "explanation": "MSE (Trung bình bình phương sai số) là hàm mất mát cơ bản nhất và cực kỳ phổ biến đối với các bài toán hồi quy."
+    "explanation": "Backpropagation sử dụng Chain Rule để tính đạo hàm của hàm mất mát truyền ngược từ lớp đầu ra về từng lớp ẩn trước đó."
   },
   {
-    "question": "Khi tính đạo hàm của hàm mất mát MSE theo trọng số (w), hệ số 1/2 thường được thêm vào công thức MSE (1/2m * sum(...)) để làm gì?",
-    "options": ["Làm giảm giá trị mất mát", "Làm cho đạo hàm toán học đẹp hơn, triệt tiêu số 2", "Ngăn chặn Overfitting", "Không có ý nghĩa gì"],
+    "question": "Khai triển Taylor bậc 1: f(x₀ + Δx) ≈ f(x₀) + ∇f(x₀)^T Δx giải thích điều gì cho thuật toán Gradient Descent?",
+    "options": [
+      "Tại sao đi theo hướng ngược chiều Gradient (-∇f) giúp hàm mất mát giảm nhanh nhất trong lân cận nhỏ",
+      "Tại sao Learning Rate phải luôn lớn hơn 10",
+      "Tại sao hàm Sigmoid không cần lấy đạo hàm",
+      "Cách phân tách ma trận thành U·Σ·V^T"
+    ],
+    "answer": 0,
+    "explanation": "Theo khai triển Taylor bậc 1, độ thay đổi của hàm xấp xỉ ∇f(x₀)^T Δx; đại lượng này âm lớn nhất (giảm nhiều nhất) khi Δx đi ngược hướng với vector Gradient ∇f."
+  },
+  {
+    "question": "Ma trận Hessian chứa các đạo hàm bậc 2 của hàm mất mát dùng để biểu diễn thông tin gì?",
+    "options": [
+      "Số lượng mẫu dữ liệu trong tập train",
+      "Độ cong (curvature) của hàm mất mát, giúp phân biệt cực tiểu, cực đại và điểm yên ngựa",
+      "Giá trị trung bình của các đặc trưng đầu vào",
+      "Tỷ lệ phân tách Gini Impurity"
+    ],
     "answer": 1,
-    "explanation": "Khi đạo hàm MSE, số mũ 2 hạ xuống. Việc nhân thêm 1/2 ở trước sẽ giúp triệt tiêu số 2, giúp biểu thức Gradient Descent gọn gàng hơn mà không ảnh hưởng đến vị trí điểm tối ưu."
+    "explanation": "Ma trận Hessian chứa toàn bộ đạo hàm riêng bậc 2, phản ánh độ cong bề mặt hàm mất mát và là cơ sở cho các phương pháp tối ưu bậc 2 như Newton's Method."
   }
 ]
