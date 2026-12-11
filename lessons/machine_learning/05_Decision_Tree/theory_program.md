@@ -1,102 +1,59 @@
-# Chương trình Decision Tree từ đầu bằng NumPy
+# Triển khai Decision Tree với Scikit-Learn
 
-Dưới đây là mã nguồn tự triển khai thuật toán **Decision Tree (Phân loại với Gini Impurity)** từ đầu sử dụng NumPy.
+Trong bài thực hành này, chúng ta sẽ dùng tập dữ liệu Iris để huấn luyện thuật toán. 
 
-## Triển khai Decision Tree Scratch
+### Import neccessary packages
 
 ```python
 import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
 
+# Dataset
+from sklearn import datasets
+from sklearn.datasets import fetch_openml
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandartScaler, MinMaxScaler, LabelEncoder
 
-class Node:
-    def __init__(self, feature=None, threshold=None, left=None, right=None, value=None):
-        self.feature = feature
-        self.threshold = threshold
-        self.left = left
-        self.right = right
-        self.value = value  # Chỉ có giá trị ở Leaf Node
-
-
-class DecisionTreeClassifierScratch:
-    def __init__(self, max_depth=5, min_samples_split=2):
-        self.max_depth = max_depth
-        self.min_samples_split = min_samples_split
-        self.root = None
-
-    def _gini(self, y):
-        _, counts = np.unique(y, return_counts=True)
-        probs = counts / len(y)
-        return 1.0 - np.sum(probs ** 2)
-
-    def _best_split(self, X, y):
-        n_samples, n_features = X.shape
-        best_gain = -1.0
-        split_idx, split_thresh = None, None
-        parent_gini = self._gini(y)
-
-        for feat_idx in range(n_features):
-            thresholds = np.unique(X[:, feat_idx])
-            for thresh in thresholds:
-                left_mask = X[:, feat_idx] <= thresh
-                right_mask = ~left_mask
-                if np.sum(left_mask) == 0 or np.sum(right_mask) == 0:
-                    continue
-
-                # Tính Gini trung bình có trọng số sau khi chia
-                n_left, n_right = np.sum(left_mask), np.sum(right_mask)
-                child_gini = (n_left / n_samples) * self._gini(y[left_mask]) + (
-                    n_right / n_samples
-                ) * self._gini(y[right_mask])
-                gain = parent_gini - child_gini
-
-                if gain > best_gain:
-                    best_gain = gain
-                    split_idx = feat_idx
-                    split_thresh = thresh
-
-        return split_idx, split_thresh, best_gain
-
-    def _build_tree(self, X, y, depth=0):
-        n_samples = len(y)
-        n_classes = len(np.unique(y))
-
-        # Điều kiện dừng -> tạo Leaf Node
-        if depth >= self.max_depth or n_classes == 1 or n_samples < self.min_samples_split:
-            values, counts = np.unique(y, return_counts=True)
-            return Node(value=values[np.argmax(counts)])
-
-        feat_idx, thresh, gain = self._best_split(X, y)
-        if gain <= 0 or feat_idx is None:
-            values, counts = np.unique(y, return_counts=True)
-            return Node(value=values[np.argmax(counts)])
-
-        left_mask = X[:, feat_idx] <= thresh
-        left_child = self._build_tree(X[left_mask], y[left_mask], depth + 1)
-        right_child = self._build_tree(X[~left_mask], y[~left_mask], depth + 1)
-        return Node(feature=feat_idx, threshold=thresh, left=left_child, right=right_child)
-
-    def fit(self, X, y):
-        self.root = self._build_tree(np.array(X), np.array(y))
-
-    def _predict_one(self, x, node):
-        if node.value is not None:
-            return node.value
-        if x[node.feature] <= node.threshold:
-            return self._predict_one(x, node.left)
-        return self._predict_one(x, node.right)
-
-    def predict(self, X):
-        return np.array([self._predict_one(x, self.root) for x in np.array(X)])
-
-
-if __name__ == "__main__":
-    # Dữ liệu mẫu: [Nhiệt độ, Độ ẩm] -> Đi xem phim (1) / Ở nhà (0)
-    X_train = np.array([[22, 60], [25, 70], [32, 85], [35, 90], [20, 50], [33, 80]])
-    y_train = np.array([1, 1, 0, 0, 1, 0])
-
-    tree = DecisionTreeClassifierScratch(max_depth=3)
-    tree.fit(X_train, y_train)
-
-    X_test = np.array([[24, 65], [34, 88]])
-    print("Dự đoán:", tree.predict(X_test))  # Kỳ vọng: [1, 0]
+# Training and Evaluating
+from sklearn.metrics import accuracy_score, mean_squared_error, classification_report, confusion_matrix, r2_score
+from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor, plot_tree
 ```
+
+### 1. Read data
+
+Tiếp theo, chúng ta đọc dữ liệu và hiểu sơ về dữ liệu thế nào.
+```python
+iris = datasets.load_iris()
+iris_X, iris_y = iris.data, iris.target
+feature_names = iris.feature_names
+target_names = iris.target_names
+
+print(f"Kích thước dữ liệu: {iris_X.shape}")
+print(f"Số lượng đặc trưng: {len(feature_names)}")
+print(f"Tên các đặc trưng: {features_name}")
+print(f"Tên các nhãn: {target_names}")
+```
+
+Sau đó mình chuyển đổi kiểu dữ liệu về dạng DataFrame để dễ dàng tương tác và xử lý.
+```python
+iris_df = pd.Datarame(iris_X, columns=feature_names)
+iris_df['target'] = iris_y
+iris_df['species'] = [target_names[i] for i in iris_y]
+iris_df.head()
+```
+
+### 2. EDA
+
+Sau khi đã có dữ liệu rồi, chúng ta bắt đầu phân tích dữ liệu để hiểu sâu về cấu trúc, phân phối từ đó làm sạch và chuẩn bị dữ liệu phù hợp nhất cho mô hình có thể học được tốt nhất.
+
+```python
+# Visualization
+fig, axes = plt.subplots(3, 2, figsize=(15, 18))
+
+# 1. Phân phối đặc trưng theo giống
+for i, feature in enumerate(feature_names):
+    ax = axes[i//2, i%2]
+    iris_df.boxplot(column=feature, by="species", ax=ax)
+    
