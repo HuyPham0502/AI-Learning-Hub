@@ -1,0 +1,79 @@
+[
+  {
+    "question": "Trong hệ sinh thái LangChain, tầng nào chứa các giao diện lõi và ngôn ngữ biểu thức LCEL (dùng toán tử `|`)?",
+    "options": [
+      "LangServe",
+      "LangSmith",
+      "LangChain-Core",
+      "Templates"
+    ],
+    "answer": 2,
+    "explanation": "LangChain-Core là tầng lõi định nghĩa các interface cơ bản (Prompt, OutputParser, Model) và LCEL (LangChain Expression Language)."
+  },
+  {
+    "question": "`PromptTemplate` và `ChatPromptTemplate` khác nhau chủ yếu ở điểm nào?",
+    "options": [
+      "`PromptTemplate` chỉ dùng cho tiếng Anh, `ChatPromptTemplate` dùng cho tiếng Việt",
+      "`PromptTemplate` tạo chuỗi prompt văn bản đơn, còn `ChatPromptTemplate` tạo danh sách tin nhắn theo vai trò (system, user, assistant)",
+      "`ChatPromptTemplate` không hỗ trợ chèn biến đầu vào",
+      "`PromptTemplate` tự động chuyển kết quả sang JSON"
+    ],
+    "answer": 1,
+    "explanation": "`ChatPromptTemplate` quản lý hội thoại nhiều lượt theo vai trò (`system`, `user`, `assistant`), rất phù hợp cho ứng dụng Chatbot."
+  },
+  {
+    "question": "Hai phương thức cốt lõi của một `OutputParser` trong LangChain là gì?",
+    "options": [
+      "`load()` và `split_documents()`",
+      "`embed_query()` và `embed_documents()`",
+      "`get_format_instructions()` và `parse()`",
+      "`fit()` và `predict()`"
+    ],
+    "answer": 2,
+    "explanation": "`get_format_instructions()` tạo chỉ dẫn định dạng để chèn vào prompt, còn `parse()` chuyển chuỗi văn bản đầu ra của LLM thành cấu trúc dữ liệu đích (như JSON/dict)."
+  },
+  {
+    "question": "Trong LCEL, biểu thức `chain = prompt | llm | parser` hoạt động theo cơ chế nào?",
+    "options": [
+      "Chạy song song cả 3 thành phần rồi lấy kết quả ngẫu nhiên",
+      "Đầu ra của thành phần bên trái tự động trở thành đầu vào của thành phần bên phải theo dạng đường ống (pipe)",
+      "Chỉ chạy `prompt` và bỏ qua `llm` cùng `parser`",
+      "So sánh logic OR giữa 3 biến boolean"
+    ],
+    "answer": 1,
+    "explanation": "Toán tử `|` trong LCEL nối các `Runnable` thành một chuỗi xử lý tuần tự: input -> prompt -> llm -> parser."
+  },
+  {
+    "question": "Mỗi đối tượng `Document` trả về bởi Document Loader (như `PyPDFLoader`) gồm 2 thuộc tính chính nào?",
+    "options": [
+      "`vector` và `score`",
+      "`page_content` và `metadata`",
+      "`setup` và `punchline`",
+      "`chunk_size` và `chunk_overlap`"
+    ],
+    "answer": 1,
+    "explanation": "Mỗi `Document` lưu nội dung văn bản trong `page_content` và thông tin phụ (tên file, số trang,...) trong `metadata`."
+  },
+  {
+    "question": "Trong Text Splitter, tham số `chunk_overlap` có tác dụng gì?",
+    "options": [
+      "Xóa bớt các đoạn văn bản trùng lặp",
+      "Tạo phần gối đầu giữa 2 chunk liên tiếp để tránh làm đứt gãy ngữ cảnh tại ranh giới cắt",
+      "Quy định số lượng trang PDF tối đa được đọc",
+      "Tăng tốc độ lượng tử hóa mô hình xuống 4-bit"
+    ],
+    "answer": 1,
+    "explanation": "`chunk_overlap` giữ lại một phần ký tự/token trùng nhau giữa 2 đoạn liền kề để câu hoặc ý quan trọng không bị cắt mất ngữ cảnh."
+  },
+  {
+    "question": "Tại sao trong hệ thống RAG ta cần chuyển đổi các đoạn văn bản thành Text Embedding rồi lưu vào Vector Database (như ChromaDB, Qdrant)?",
+    "options": [
+      "Để mã hóa mật khẩu người dùng",
+      "Để lưu trữ vector số học và tìm kiếm nhanh các đoạn văn bản gần nghĩa nhất (Similarity Search) với câu hỏi người dùng",
+      "Để tăng số lượng token gửi vào LLM lên gấp đôi",
+      "Để thay thế hoàn toàn nhu cầu sử dụng LLM"
+    ],
+    "answer": 1,
+    "explanation": "Text Embedding biểu diễn ý nghĩa câu chữ thành vector số thực, giúp VectorDB truy xuất chính xác những đoạn tài liệu liên quan nhất về mặt ngữ nghĩa làm ngữ cảnh cho LLM."
+  }
+]

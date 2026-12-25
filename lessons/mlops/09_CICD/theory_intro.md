@@ -11,7 +11,7 @@ CI là viết tắt của Continuous Integration, đây là một quy trình t�
 
 Trên thị trường sẽ có rất nhiều kiểu triển khai khác nhau. Dưới đây là một số kiểu phổ biến nhất thường được áp dụng:
 
-1. Shadow Deployment:
+1. Shadow Deployment: Thay vì để mô hình gốc quyết định 100%, nhà phát triển sẽ cho mô hình mới quyết định một phần (ví dụ 5%), đồng thời cho mô hình mới vừa làm học theo thời gian và tăng dần trọng số quyết định lên đến khi đạt 100% thì sẽ thay thế hoàn toàn mô hình cũ.
 
 2. Canary Deployment: Nhà phát triển sẽ triển khai trước phiên bản mới cho một lượng người dùng nhỏ, sau một thời gian ngắn nếu nhóm nhỏ này cảm thấy hài lòng thì sẽ triển khai phiên bản mới cho toàn bộ người dùng.
 

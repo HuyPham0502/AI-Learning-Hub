@@ -22,6 +22,61 @@
     "explanation": "CD là viết tắt của Continuous Delivery / Continuous Deployment, quá trình tự động triển khai sản phẩm sau khi đã vượt qua vòng kiểm tra CI."
   },
   {
+    "question": "Trên GitHub Actions, các file cấu hình workflow CI/CD (YAML) bắt buộc phải đặt trong thư mục nào?",
+    "options": [
+      ".git/hooks/",
+      ".github/workflows/",
+      "scripts/ci/",
+      "tests/workflows/"
+    ],
+    "answer": 1,
+    "explanation": "GitHub Actions tự động quét và thực thi các file .yml/.yaml nằm trong đường dẫn `.github/workflows/`."
+  },
+  {
+    "question": "Trong một step của GitHub Actions, từ khoá `uses` và `run` khác nhau như thế nào?",
+    "options": [
+      "`uses` dùng để gọi một Action có sẵn từ cộng đồng (như actions/checkout@v4), còn `run` dùng để thực thi lệnh terminal/shell trực tiếp",
+      "`uses` dùng để chạy lệnh Python, còn `run` dùng để khai báo nhánh Git",
+      "`uses` chỉ dùng cho Windows, còn `run` chỉ dùng cho Ubuntu",
+      "Hai từ khoá này hoàn toàn giống nhau và có thể thay thế cho nhau"
+    ],
+    "answer": 0,
+    "explanation": "`uses` tái sử dụng các Action đóng gói sẵn trên GitHub Marketplace, còn `run` chạy trực tiếp các câu lệnh dòng lệnh trên Runner."
+  },
+  {
+    "question": "Mặc định trong GitHub Actions, nhiều jobs khai báo trong cùng một workflow sẽ chạy theo cơ chế nào và dùng từ khoá gì để ép chạy tuần tự?",
+    "options": [
+      "Chạy tuần tự mặc định; dùng `parallel` để chạy song song",
+      "Chạy song song mặc định; dùng `needs` để khai báo job này phải đợi job khác hoàn thành trước",
+      "Chỉ chạy job đầu tiên và bỏ qua các job còn lại",
+      "Chạy ngẫu nhiên theo thứ tự chữ cái"
+    ],
+    "answer": 1,
+    "explanation": "Các jobs trong một workflow mặc định chạy song song trên các Runner độc lập. Để tạo phụ thuộc tuần tự (ví dụ test xong mới deploy), ta dùng từ khoá `needs`."
+  },
+  {
+    "question": "Khai báo `permissions: {contents: read}` trong file CI có mục đích gì?",
+    "options": [
+      "Cho phép workflow tự động xoá toàn bộ mã nguồn nếu test bị lỗi",
+      "Áp dụng nguyên tắc quyền tối thiểu — chỉ cho phép workflow đọc mã nguồn để kiểm thử, không được chỉnh sửa hay ghi đè",
+      "Tắt hoàn toàn bước chạy unit test",
+      "Bật tính năng chạy song song nhiều phiên bản Python"
+    ],
+    "answer": 1,
+    "explanation": "Giới hạn `contents: read` đảm bảo an toàn cho kho mã nguồn theo nguyên tắc Least Privilege (quyền tối thiểu)."
+  },
+  {
+    "question": "Ngoài kiểm tra code (lint, unit test) như phần mềm thông thường, CI trong MLOps thường bổ sung kiểm tra gì?",
+    "options": [
+      "Chỉ kiểm tra màu sắc giao diện website",
+      "Kiểm tra dữ liệu (Data Validation) và chạy thử pipeline mô hình trên tập nhỏ (Smoke Test)",
+      "Huấn luyện toàn bộ mô hình hàng trăm giờ ngay trong mỗi lần push nhỏ",
+      "Bỏ qua hoàn toàn bước unit test"
+    ],
+    "answer": 1,
+    "explanation": "CI cho MLOps kiểm tra thêm schema/chất lượng dữ liệu mẫu và smoke test pipeline huấn luyện/suy luận nhanh để phát hiện lỗi sớm mà không tốn nhiều tài nguyên."
+  },
+  {
     "question": "Kiểu triển khai nào cho phép đưa phiên bản mới cho một nhóm nhỏ người dùng trải nghiệm trước, nếu ổn mới mở rộng ra toàn bộ người dùng?",
     "options": [
       "Blue/Green Deployment",
@@ -42,5 +97,38 @@
     ],
     "answer": 1,
     "explanation": "Blue/Green Deployment chạy song song bản cũ và bản mới, giúp chuyển đổi qua lại tức thì nếu phát hiện lỗi ở phiên bản mới."
+  },
+  {
+    "question": "Sự khác biệt cốt lõi giữa Continuous Delivery và Continuous Deployment là gì?",
+    "options": [
+      "Continuous Delivery không cần chạy CI, còn Continuous Deployment bắt buộc phải chạy CI",
+      "Continuous Delivery cần bước duyệt thủ công (Manual Approval) trước khi lên Production, còn Continuous Deployment tự động triển khai thẳng lên Production",
+      "Continuous Delivery chỉ dùng cho Python, còn Continuous Deployment chỉ dùng cho JavaScript",
+      "Hai khái niệm này hoàn toàn giống nhau, chỉ khác tên gọi"
+    ],
+    "answer": 1,
+    "explanation": "Continuous Delivery chuẩn bị sẵn mọi thứ đến bước cuối và chờ người bấm duyệt lên Production; Continuous Deployment tự động hoá hoàn toàn 100% lên Production sau khi pass CI."
+  },
+  {
+    "question": "Trong file YAML của GitHub Actions, dòng điều kiện `if: github.ref == 'refs/heads/main'` ở job `deploy` có tác dụng gì?",
+    "options": [
+      "Cho phép mọi nhánh nháp đều tự động deploy lên Production",
+      "Đảm bảo job deploy chỉ chạy khi code nằm trên nhánh chính `main`, tránh deploy nhầm từ nhánh phụ hoặc Pull Request",
+      "Tự động xóa nhánh `main` sau khi deploy",
+      "Bỏ qua bước kiểm thử `needs: test`"
+    ],
+    "answer": 1,
+    "explanation": "Điều kiện `if: github.ref == 'refs/heads/main'` ngăn không cho các thay đổi thử nghiệm ở nhánh phụ hoặc PR đẩy thẳng lên môi trường Production."
+  },
+  {
+    "question": "Trong quy trình CD, môi trường 'Staging' và thao tác 'Rollback' lần lượt có ý nghĩa gì?",
+    "options": [
+      "Staging là nơi lưu mật khẩu; Rollback là đóng gói Docker Image",
+      "Staging là môi trường thử nghiệm giống thật để kiểm tra lần cuối trước khi lên Production; Rollback là quay ngược lại phiên bản cũ khi bản mới gặp lỗi",
+      "Staging là máy cá nhân của lập trình viên; Rollback là chạy lại Unit Test",
+      "Staging là môi trường người dùng thật đang sử dụng; Rollback là xoá toàn bộ database"
+    ],
+    "answer": 1,
+    "explanation": "Staging mô phỏng môi trường thật để kiểm chứng trước khi phát hành, còn Rollback giúp khôi phục nhanh phiên bản ổn định trước đó nếu có sự cố sau khi deploy."
   }
 ]
